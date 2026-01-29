@@ -12,28 +12,30 @@ export const config = {
   },
 
   // SQL Server
-  database: {
-    host: process.env.SQL_SERVER_HOST || 'localhost',
-    port: parseInt(process.env.SQL_SERVER_PORT || '1433', 10),
-    database: process.env.SQL_SERVER_DATABASE || 'BonnaVitta',
-    username: process.env.SQL_SERVER_USERNAME || 'sa',
-    password: process.env.SQL_SERVER_PASSWORD || 'YourPassword123!',
-    options: {
-      trustServerCertificate: true,
-      encrypt: true,
-    },
-    pool: {
-      max: 5,
-      min: 1,
-      idleTimeoutMillis: 30000,
-      connectionTimeoutMillis: 2000,
-    },
+database: {
+  host: process.env.SQL_SERVER_HOST || 'DEALNOTE0453',
+  port: parseInt(process.env.SQL_SERVER_PORT || '1433', 10),
+  database: process.env.SQL_SERVER_DATABASE || 'BonnaVitta',
+  username: process.env.SQL_SERVER_USERNAME || 'sa',
+  password: process.env.SQL_SERVER_PASSWORD || 'password123!',
+  connectionTimeout: 2000,
+  requestTimeout: 30000,
+  options: {
+    trustServerCertificate: true,
+    encrypt: true,
   },
+  pool: {
+    max: 5,
+    min: 1,
+    idleTimeoutMillis: 30000,
+  },
+},
+
 
   // Groq API
   groq: {
     apiKey: process.env.GROQ_API_KEY || '',
-    model: 'mixtral-8x7b-32768',
+    model: 'llama-3.1-8b-instant',
   },
 
   // Telegram

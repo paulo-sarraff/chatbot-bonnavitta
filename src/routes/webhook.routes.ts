@@ -1,5 +1,5 @@
 import { Router } from 'express';
-import { webhookController } from '../controllers/webhook.controller.js';
+import { webhookController } from '../controllers/webhook.controller';
 
 const router = Router();
 

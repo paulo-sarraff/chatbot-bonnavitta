@@ -1,7 +1,7 @@
 import axios from 'axios';
-import config from '../config/index.js';
-import logger from '../utils/logger.js';
-import { WhatsAppMessage } from '../models/schemas.js';
+import config from '../config/index';
+import logger from '../utils/logger';
+import { WhatsAppMessage } from '../models/schemas';
 
 class WhatsAppService {
   private apiUrl = 'https://graph.instagram.com/v18.0';

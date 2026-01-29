@@ -1,10 +1,10 @@
 import { Request, Response } from 'express';
-import { messageProcessorService } from '../services/message-processor.service.js';
-import { telegramService } from '../services/telegram.service.js';
-import { whatsappService } from '../services/whatsapp.service.js';
-import { chartService } from '../services/chart.service.js';
-import logger from '../utils/logger.js';
-import { TelegramUpdate, WhatsAppMessage } from '../models/schemas.js';
+import { messageProcessorService } from '../services/message-processor.service';
+import { telegramService } from '../services/telegram.service';
+import { whatsappService } from '../services/whatsapp.service';
+import { chartService } from '../services/chart.service';
+import logger from '../utils/logger';
+import { TelegramUpdate, WhatsAppMessage } from '../models/schemas';
 
 export class WebhookController {
   async telegramWebhook(req: Request, res: Response): Promise<void> {

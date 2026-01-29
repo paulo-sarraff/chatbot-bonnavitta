@@ -1,7 +1,7 @@
 import axios from 'axios';
-import config from '../config/index.js';
-import logger from '../utils/logger.js';
-import { TelegramUpdate } from '../models/schemas.js';
+import config from '../config/index';
+import logger from '../utils/logger';
+import { TelegramUpdate } from '../models/schemas';
 
 class TelegramService {
   private apiUrl = 'https://api.telegram.org/bot';

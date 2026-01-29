@@ -1,5 +1,5 @@
-import logger from '../utils/logger.js';
-import { IntentClassification } from '../models/schemas.js';
+import logger from '../utils/logger';
+import { IntentClassification } from '../models/schemas';
 
 interface IntentMapping {
   sp_name: string;

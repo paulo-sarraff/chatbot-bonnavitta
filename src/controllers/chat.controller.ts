@@ -1,8 +1,8 @@
 import { Request, Response } from 'express';
-import { messageProcessorService } from '../services/message-processor.service.js';
-import { healthCheck } from '../config/database.js';
-import logger from '../utils/logger.js';
-import { MessageRequest } from '../models/schemas.js';
+import { messageProcessorService } from '../services/message-processor.service';
+import { healthCheck } from '../config/database';
+import logger from '../utils/logger';
+import { MessageRequest } from '../models/schemas';
 
 export class ChatController {
   async sendMessage(req: Request, res: Response): Promise<void> {

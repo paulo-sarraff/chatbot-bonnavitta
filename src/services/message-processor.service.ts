@@ -1,9 +1,9 @@
 import sql from 'mssql';
-import { getDatabase } from '../config/database.js';
-import logger from '../utils/logger.js';
-import { groqService } from './groq.service.js';
-import { intentMapperService } from './intent-mapper.service.js';
-import { MessageResponse, StoredProcedureResult } from '../models/schemas.js';
+import { getDatabase } from '../config/database';
+import logger from '../utils/logger';
+import { groqService } from './groq.service';
+import { intentMapperService } from './intent-mapper.service';
+import { MessageResponse, StoredProcedureResult } from '../models/schemas';
 
 class MessageProcessorService {
   async processMessage(
@@ -101,15 +101,27 @@ class MessageProcessorService {
       const db = await getDatabase();
       const request = new sql.Request(db);
 
-      // Adicionar parâmetros
+      // Mapear parâmetros de snake_case para PascalCase (padrão SQL Server)
+      const parameterMapping: Record<string, string> = {
+        'data_inicio': 'DataInicio',
+        'data_fim': 'DataFim',
+        'limite': 'Limite',
+        'vendedor': 'Vendedor',
+        'categoria': 'Categoria',
+      };
+
+      // Adicionar parâmetros com mapeamento correto
       for (const [key, value] of Object.entries(parameters)) {
         if (value !== null && value !== undefined) {
+          // Usar nome mapeado ou original se não existir mapeamento
+          const sqlParamName = parameterMapping[key] || this.toPascalCase(key);
+          
           if (typeof value === 'number') {
-            request.input(key, sql.Int, value);
+            request.input(sqlParamName, sql.Int, value);
           } else if (typeof value === 'string') {
-            request.input(key, sql.VarChar, value);
+            request.input(sqlParamName, sql.DateTime, value);
           } else {
-            request.input(key, sql.VarChar, String(value));
+            request.input(sqlParamName, sql.VarChar, String(value));
           }
         }
       }
@@ -128,6 +140,13 @@ class MessageProcessorService {
       logger.error(`Error executing stored procedure ${spName}:`, error);
       throw error;
     }
+  }
+
+  private toPascalCase(str: string): string {
+    return str
+      .split('_')
+      .map((word) => word.charAt(0).toUpperCase() + word.slice(1).toLowerCase())
+      .join('');
   }
 }
 

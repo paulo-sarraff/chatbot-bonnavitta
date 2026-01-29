@@ -1,10 +1,10 @@
 import express from 'express';
-import { initializeDatabase, closeDatabase } from './config/database.js';
-import config from './config/index.js';
-import logger from './utils/logger.js';
-import chatRoutes from './routes/chat.routes.js';
-import webhookRoutes from './routes/webhook.routes.js';
-import { chatController } from './controllers/chat.controller.js';
+import { initializeDatabase, closeDatabase } from './config/database';
+import config from './config/index';
+import logger from './utils/logger';
+import chatRoutes from './routes/chat.routes';
+import webhookRoutes from './routes/webhook.routes';
+import { chatController } from './controllers/chat.controller';
 
 const app = express();
 

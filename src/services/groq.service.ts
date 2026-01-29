@@ -1,7 +1,7 @@
-import Groq from '@groq/sdk';
-import config from '../config/index.js';
-import logger from '../utils/logger.js';
-import { IntentClassification } from '../models/schemas.js';
+import Groq from 'groq-sdk';
+import config from '../config/index';
+import logger from '../utils/logger';
+import { IntentClassification } from '../models/schemas';
 
 class GroqService {
   private client: Groq;

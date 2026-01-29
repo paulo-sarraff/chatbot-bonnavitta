@@ -1,6 +1,6 @@
 import sql from 'mssql';
-import config from './index.js';
-import logger from '../utils/logger.js';
+import config from './index';
+import logger from '../utils/logger';
 
 let pool: sql.ConnectionPool | null = null;
 
@@ -17,16 +17,21 @@ export async function initializeDatabase(): Promise<sql.ConnectionPool> {
       database: config.database.database,
       user: config.database.username,
       password: config.database.password,
+
+      connectionTimeout: config.database.connectionTimeout,
+      requestTimeout: config.database.requestTimeout,
+
       options: config.database.options,
+
       pool: {
         max: config.database.pool.max,
         min: config.database.pool.min,
         idleTimeoutMillis: config.database.pool.idleTimeoutMillis,
-        connectionTimeoutMillis: config.database.pool.connectionTimeoutMillis,
       },
     });
 
-    pool.on('error', (err) => {
+
+    pool.on('error', (err: Error) => {
       logger.error('Database pool error:', err);
     });
 
